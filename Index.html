@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Letter</title>
+
+<style>
+body {
+    margin: 0;
+    background: #e6e6e6;
+    font-family: "Times New Roman", serif;
+    text-align: center;
+    padding-top: 80px;
+}
+
+/* Envelope */
+.envelope {
+    width: 360px;
+    height: 220px;
+    background: #d3d3d3;
+    position: relative;
+    cursor: pointer;
+    margin: auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 180px solid transparent;
+    border-right: 180px solid transparent;
+    border-bottom: 120px solid #bcbcbc;
+    transform-origin: top;
+    transition: transform 1s;
+}
+
+.envelope.open .flap {
+    transform: rotateX(180deg);
+}
+
+.label {
+    position: absolute;
+    bottom: 25px;
+    width: 100%;
+    font-weight: bold;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    width: 80%;
+    max-width: 720px;
+    background: #ffffff;
+    padding: 40px;
+    line-height: 1.9;
+    box-shadow: 0 0 18px rgba(0,0,0,0.25);
+    margin: 40px auto;
+    text-align: justify;
+}
+
+.letter.show {
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="env" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="label">Click to Open</div>
+</div>
+
+<div class="letter" id="letter">
+
+<p>
+Like the moon I watched you from afar <br>
+Knowing your heart belonged to another star.
+</p>
+
+<p>
+Naa ivlo naal ennaium eamathittu <br>
+ungalaium eamathittu irundhurukke senior <br>
+naa enna dha unga mela feelings ille nu sonnalum <br>
+but I know Enakku irukku adha Naa maathikare nu sonnadhu naale edhume maarale
+</p>
+
+<p>
+but I realise Pannune <br>
+I don't deserve for ur love <br>
+naa enna dha thala keezha ninnalum <br>
+ennale unga love kku <br>
+sondhakaari aaga mudiyaadhu nu.
+</p>
+
+<p>
+But adhu purinja aprm dha Enakku purinjudhu <br>
+ungale solre naa <br>
+but naane ivlo naal <br>
+apdidha irundhurukke nu <br>
+aana promise ini naa apdi irukka maatte <br>
+naa enna change pannikare
+</p>
+
+<p>
+ungale ennoda person nnu ini paaka maatte <br>
+I will stop everything here.
+</p>
+
+<p>
+But still you are my favourite <br>
+and my Minskat ever pa
+</p>
+
+</div>
+
+<script>
+function openLetter() {
+    document.getElementById("env").classList.add("open");
+    setTimeout(function () {
+        document.getElementById("env").style.display = "none";
+        document.getElementById("letter").classList.add("show");
+    }, 800);
+}
+</script>
+
+</body>
+</html>
